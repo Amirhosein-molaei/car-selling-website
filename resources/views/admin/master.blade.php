@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - ماشین‌بان</title>
+    <script>
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', dark);
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <script src="{{ asset('js/onceInView.js') }}" defer></script>
+    <script src="{{ asset('js/theme.js') }}" defer></script>
+    <script src="{{ asset('js/reveal.js') }}" defer></script>
+    <script src="{{ asset('js/counters.js') }}" defer></script>
+    <script src="{{ asset('js/admin.js') }}" defer></script>
+    @stack('scripts')
+</head>
+
+<body class="font-sans antialiased">
+    <div class="flex min-h-screen">
+        <div data-sidebar-overlay class="fixed inset-0 z-40 hidden bg-navy-900/60 backdrop-blur-sm lg:hidden"></div>
+
+        <!-- Sidebar (right side in RTL). Add new routes as .admin-link items inside <nav>. -->
+        <aside id="sidebar" data-sidebar data-collapsed="false" data-open="false" aria-label="منوی مدیریت"
+            class="group/side fixed inset-y-0 right-0 z-50 flex w-64 translate-x-full flex-col border-l border-line bg-surface transition-all duration-300 data-[open=true]:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:data-[collapsed=true]:w-20">
+            <div
+                class="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5 lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0">
+                <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy-500 to-plum-700 text-mint-300"><svg
+                        class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
+                        <path d="M7 14h.01" />
+                        <path d="M17 14h.01" />
+                        <rect width="18" height="8" x="3" y="10" rx="2" />
+                        <path d="M5 18v2" />
+                        <path d="M19 18v2" />
+                    </svg></span>
+                <span class="text-lg font-black lg:group-data-[collapsed=true]/side:hidden">ماشین‌بان <span
+                        class="block text-xs font-bold text-muted">پنل مدیریت</span></span>
+            </div>
+            <nav class="flex-1 overflow-y-auto overflow-x-hidden p-3">
+                <p
+                    class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
+                    اصلی</p>
+                <a href="admin.html" title="داشبورد" aria-current="page"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect width="7" height="9" x="3" y="3" rx="1" />
+                        <rect width="7" height="5" x="14" y="3" rx="1" />
+                        <rect width="7" height="9" x="14" y="12" rx="1" />
+                        <rect width="7" height="5" x="3" y="16" rx="1" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">داشبورد</span></a>
+                <a href="#" title="خودروها"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
+                        <path d="M7 14h.01" />
+                        <path d="M17 14h.01" />
+                        <rect width="18" height="8" x="3" y="10" rx="2" />
+                        <path d="M5 18v2" />
+                        <path d="M19 18v2" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">خودروها</span></a>
+                <a href="#" title="آگهی‌های در انتظار"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">آگهی‌های در انتظار</span></a>
+                <p
+                    class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
+                    مدیریت</p>
+                <a href="#" title="کاربران"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <circle cx="9" cy="7" r="4" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">کاربران</span></a>
+                <a href="#" title="برندها و مدل‌ها"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">برندها و مدل‌ها</span></a>
+                <a href="#" title="گزارش‌ها"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                        <path d="M10 9H8" />
+                        <path d="M16 13H8" />
+                        <path d="M16 17H8" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">گزارش‌ها</span></a>
+                <p
+                    class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
+                    سیستم</p>
+                <a href="#" title="تنظیمات"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">تنظیمات</span></a>
+                <a href="login.html" title="خروج"
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="m16 17 5-5-5-5" />
+                        <path d="M21 12H9" />
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">خروج</span></a>
+            </nav>
+        </aside>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header
+                class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-bg/80 px-4 backdrop-blur-lg sm:px-6">
+                <button type="button" data-sidebar-toggle aria-label="باز و بسته کردن منو" aria-expanded="true"
+                    aria-controls="sidebar"
+                    class="grid h-10 w-10 place-items-center rounded-xl border border-line transition hover:border-mint-400 hover:text-mint-600 dark:hover:text-mint-400"><svg
+                        class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 5h16" />
+                        <path d="M4 12h16" />
+                        <path d="M4 19h16" />
+                    </svg></button>
+                <h1 class="text-lg font-black">@yield('heading')</h1>
+
+                <div class="ms-auto flex items-center gap-2">
+                    <button type="button" aria-label="اعلان‌ها"
+                        class="relative grid h-10 w-10 place-items-center rounded-xl border border-line transition hover:border-amber-500 hover:text-amber-500">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                            <path
+                                d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+                        </svg><span
+                            class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-bg"></span>
+                    </button>
+                    <button type="button" data-theme-toggle aria-label="تغییر حالت روشن و تاریک"
+                        class="relative grid h-10 w-10 place-items-center rounded-xl border border-line text-fg transition hover:border-mint-400 hover:text-mint-600 dark:hover:text-mint-400">
+                        <svg class="absolute h-5 w-5 rotate-90 scale-0 opacity-0 transition-all duration-500 dark:rotate-0 dark:scale-100 dark:opacity-100"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.41 1.41" />
+                            <path d="m17.66 17.66 1.41 1.41" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="m6.34 17.66-1.41 1.41" />
+                            <path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                        <svg class="absolute h-5 w-5 transition-all duration-500 dark:rotate-90 dark:scale-0 dark:opacity-0"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path
+                                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+                        </svg>
+                    </button>
+                    <span
+                        class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-navy-500 to-plum-700 text-sm font-black text-mint-300"
+                        title="مدیر سیستم">مدیر</span>
+                </div>
+            </header>
+
+            <main class="space-y-6 p-4 sm:p-6">
+                @yield('content')
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
