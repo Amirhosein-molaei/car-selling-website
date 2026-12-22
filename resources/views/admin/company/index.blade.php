@@ -98,7 +98,8 @@
                                             <path d="m15 5 4 4" />
                                         </svg></a>
                                     <form method="POST" action="{{ route('admin.company.destroy', $company) }}" class="inline"
-                                        onsubmit="return confirm('شرکت «{{ $company->persian_name }}» حذف شود؟')">
+                                        data-confirm-delete data-confirm-title="حذف شرکت سازنده"
+                                        data-confirm-message="شرکت «{{ $company->persian_name }}» حذف شود؟ این عملیات قابل بازگشت نیست.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" title="حذف" aria-label="حذف"

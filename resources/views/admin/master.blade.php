@@ -228,6 +228,40 @@
             </main>
         </div>
     </div>
+
+    <!-- Delete confirm dialog. Forms with data-confirm-delete open it instead of the browser alert. -->
+    <div id="confirm-modal" class="modal" data-confirm-modal hidden>
+        <div class="modal-backdrop" data-modal-dismiss></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title"
+            aria-describedby="confirm-modal-text" tabindex="-1">
+            <div class="flex items-start gap-4">
+                <span class="modal-icon" aria-hidden="true"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                    </svg></span>
+                <div class="min-w-0">
+                    <h2 id="confirm-modal-title" class="modal-title" data-modal-title>حذف مورد</h2>
+                    <p id="confirm-modal-text" class="modal-text" data-modal-text>آیا از حذف این مورد مطمئن هستید؟</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" data-modal-cancel>انصراف</button>
+                <button type="button" class="btn btn-danger" data-modal-accept>
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>بله، حذف شود</button>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
