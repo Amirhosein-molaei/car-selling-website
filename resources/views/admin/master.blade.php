@@ -49,7 +49,7 @@
                 <p
                     class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
                     اصلی</p>
-                <a href="admin.html" title="داشبورد" aria-current="page"
+                <a href="{{ route('admin.dashboard') }}" title="داشبورد"@if (request()->routeIs('admin.dashboard')) aria-current="page"@endif
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -101,6 +101,19 @@
                             d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
                         <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">برندها و مدل‌ها</span></a>
+                <a href="{{ route('admin.company.index') }}" title="شرکت‌های سازنده"@if (request()->routeIs('admin.company.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M3 21h18" />
+                        <path d="M5 21V7l8-4v18" />
+                        <path d="M19 21V11l-6-4" />
+                        <path d="M9 9v.01" />
+                        <path d="M9 12v.01" />
+                        <path d="M9 15v.01" />
+                        <path d="M9 18v.01" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">شرکت‌های سازنده</span></a>
                 <a href="#" title="گزارش‌ها"
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -195,6 +208,22 @@
             </header>
 
             <main class="space-y-6 p-4 sm:p-6">
+                @if (session('success'))
+                    <div data-reveal class="reveal flex items-center gap-2 rounded-xl border border-mint-400/40 bg-mint-400/10 px-4 py-3 text-sm font-bold text-mint-600 dark:text-mint-400">
+                        <svg class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
+                @if ($errors->any())
+                    <div data-reveal class="reveal rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-500">
+                        <p class="mb-1">لطفاً خطاهای زیر را برطرف کنید:</p>
+                        <ul class="list-inside list-disc space-y-1 text-xs font-medium">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 @yield('content')
             </main>
         </div>

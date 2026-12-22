@@ -7,13 +7,18 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Guarded('uuid')]
+#[Guarded('id')]
 class Car extends Model
 {
     use SoftDeletes, HasUuids;
 
-    public function brand()
+    public function company()
     {
-        return $this->belongsTo(Brand::class);
+        return $this->belongsTo(Company::class);
+    }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
     }
 }

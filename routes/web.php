@@ -6,20 +6,18 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 // ADMIN ROUTES
-Route::prefix('admin')->name('admin.')->group(function(){
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('dashboard', fn () => view('admin.index'))->name('dashboard');
     Route::resource('company', CompanyController::class);
-
 });
 
 
 Route::get('/', function () {
-    return view('admin.Company.create');    
-
+    return redirect()->route('admin.company.index');
 });
 
 Route::get('/c', function () {
-    return view('company.create');    
-
+    return view('company.create');
 });
 
 Route::get('/dashboard', function () {
