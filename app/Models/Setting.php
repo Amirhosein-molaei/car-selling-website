@@ -10,4 +10,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Setting extends Model
 {
     use SoftDeletes;
+
+    public static function current(): ?self
+    {
+        return static::query()->latest()->first();
+    }
 }

@@ -3,7 +3,11 @@
 use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\MotorcycleController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\PostImageController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,6 +19,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('country', CountryController::class);
     Route::resource('car', CarController::class);
     Route::resource('motorcycle', MotorcycleController::class);
+    Route::resource('post', PostController::class)->except(['create', 'store', 'edit', 'update']);
+    Route::post('post/{post}/approve', [PostController::class, 'approve'])->name('post.approve');
+    Route::post('post/{post}/disapprove', [PostController::class, 'disapprove'])->name('post.disapprove');
+    Route::get('post/{post}/images', [PostImageController::class, 'index'])->name('post.images');
+    Route::delete('post-image/{postImage}', [PostImageController::class, 'destroy'])->name('post-image.destroy');
+    Route::resource('menu', MenuController::class);
+    Route::resource('setting', SettingController::class);
 });
 
 

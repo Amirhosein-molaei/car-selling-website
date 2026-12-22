@@ -69,6 +69,41 @@
     });
 })();
 
+/* Image preview pop-up for post images. Usage: <button data-image-preview data-image-src="…"> */
+(() => {
+    const modal = document.querySelector('[data-image-modal]');
+    if (!modal) return;
+
+    const image = modal.querySelector('[data-image-modal-img]');
+    let lastFocus = null;
+
+    const close = () => {
+        modal.hidden = true;
+        image.src = '';
+        document.body.style.overflow = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-image-preview]');
+        if (trigger) {
+            lastFocus = document.activeElement;
+            image.src = trigger.dataset.imageSrc || '';
+            image.alt = trigger.dataset.imageAlt || 'تصویر آگهی';
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            return;
+        }
+        if (!modal.hidden && event.target.closest('[data-image-dismiss]')) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (modal.hidden || event.key !== 'Escape') return;
+        event.preventDefault();
+        close();
+    });
+})();
+
 (() => {
     const STORAGE_KEY = 'admin-sidebar-collapsed';
     const sidebar = document.querySelector('[data-sidebar]');

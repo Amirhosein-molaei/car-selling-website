@@ -11,4 +11,76 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Post extends Model
 {
     use SoftDeletes, HasUuids;
+
+    public const STATUS_NOT_APPROVED = 0;
+    public const STATUS_APPROVED = 1;
+
+    public const CANCELLATION_REASONS = [
+        1 => 'فروش در سایت',
+        2 => 'فروش در جای دیگر',
+        3 => 'بازدید کم',
+        4 => 'انصراف از فروش',
+        5 => 'سایر دلایل',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'price' => 'integer',
+            'has_painting' => 'integer',
+            'status' => 'integer',
+            'soled' => 'integer',
+            'cancelled' => 'integer',
+            'cancellation_reason' => 'integer',
+        ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function car()
+    {
+        return $this->belongsTo(Car::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(PostImage::class);
+    }
+
+    public function isApproved(): bool
+    {
+        return (int) $this->status === self::STATUS_APPROVED;
+    }
+
+    public function cancellationReasonLabel(): ?string
+    {
+        if ($this->cancellation_reason === null) {
+            return null;
+        }
+
+        return self::CANCELLATION_REASONS[$this->cancellation_reason] ?? '—';
+    }
+
+    public function label(): string
+    {
+        $label = $this->car?->name ?? 'خودرو';
+
+        if ($this->company) {
+            $label .= ' (' . $this->company->persian_name . ')';
+        }
+
+        if ($this->city) {
+            $label .= ' — ' . $this->city;
+        }
+
+        return $label;
+    }
 }

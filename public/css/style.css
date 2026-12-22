@@ -3910,6 +3910,43 @@ body {
   transform: translateY(-0.125rem);
 }
 
+/* Image preview lightbox (post images). */
+.image-lightbox {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 70rem);
+  animation: modal-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.image-lightbox img {
+  display: block;
+  max-height: 82vh;
+  max-width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--bg));
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: -0.75rem;
+  inset-inline-end: -0.75rem;
+  display: grid;
+  height: 2.5rem;
+  width: 2.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--line));
+  background-color: rgb(var(--surface));
+  color: rgb(var(--fg));
+  cursor: pointer;
+}
+
+.image-lightbox-close:hover {
+  color: rgb(225 29 72);
+}
+
 @keyframes modal-fade {
   from {
     opacity: 0;
@@ -3932,7 +3969,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .modal-backdrop,
-  .modal-panel {
+  .modal-panel,
+  .image-lightbox {
     animation: none;
   }
 }

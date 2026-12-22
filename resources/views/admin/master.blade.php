@@ -71,7 +71,7 @@
                         <path d="M5 18v2" />
                         <path d="M19 18v2" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">خودروها</span></a>
-                <a href="#" title="آگهی‌های در انتظار"
+                <a href="{{ route('admin.post.index', ['status' => '0']) }}" title="آگهی‌های در انتظار"@if (request()->routeIs('admin.post.index') && request('status') === '0') aria-current="page"@endif
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -133,6 +133,17 @@
                         <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
                         <path d="M2 12h20" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">کشورها</span></a>
+                <a href="{{ route('admin.post.index') }}" title="آگهی‌ها"@if (request()->routeIs('admin.post.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6" />
+                        <path d="M9 13h6" />
+                        <path d="M9 17h6" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">آگهی‌ها</span></a>
+                
                 <a href="#" title="گزارش‌ها"
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -148,7 +159,16 @@
                 <p
                     class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
                     سیستم</p>
-                <a href="#" title="تنظیمات"
+                <a href="{{ route('admin.menu.index') }}" title="منوها"@if (request()->routeIs('admin.menu.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M4 6h16" />
+                        <path d="M4 12h16" />
+                        <path d="M4 18h16" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">منوها</span></a>
+                <a href="{{ route('admin.setting.index') }}" title="تنظیمات"@if (request()->routeIs('admin.setting.*')) aria-current="page"@endif
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
