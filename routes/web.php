@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\MotorcycleController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -9,6 +12,9 @@ use Inertia\Inertia;
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', fn () => view('admin.index'))->name('dashboard');
     Route::resource('company', CompanyController::class);
+    Route::resource('country', CountryController::class);
+    Route::resource('car', CarController::class);
+    Route::resource('motorcycle', MotorcycleController::class);
 });
 
 

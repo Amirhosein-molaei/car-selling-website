@@ -59,7 +59,7 @@
                         <rect width="7" height="9" x="14" y="12" rx="1" />
                         <rect width="7" height="5" x="3" y="16" rx="1" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">داشبورد</span></a>
-                <a href="#" title="خودروها"
+                <a href="{{ route('admin.car.index') }}" title="خودروها"@if (request()->routeIs('admin.car.*')) aria-current="page"@endif
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -114,6 +114,25 @@
                         <path d="M9 15v.01" />
                         <path d="M9 18v.01" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">شرکت‌های سازنده</span></a>
+                <a href="{{ route('admin.motorcycle.index') }}" title="موتورسیکلت‌ها"@if (request()->routeIs('admin.motorcycle.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="5.5" cy="17.5" r="3.5" />
+                        <circle cx="18.5" cy="17.5" r="3.5" />
+                        <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+                        <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">موتورسیکلت‌ها</span></a>
+                <a href="{{ route('admin.country.index') }}" title="کشورها"@if (request()->routeIs('admin.country.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                        <path d="M2 12h20" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">کشورها</span></a>
                 <a href="#" title="گزارش‌ها"
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
