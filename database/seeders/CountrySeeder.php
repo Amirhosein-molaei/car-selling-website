@@ -25,10 +25,18 @@ class CountrySeeder extends Seeder
             ['persian_name' => 'سوئد', 'english_name' => 'Sweden'],
             ['persian_name' => 'جمهوری چک', 'english_name' => 'Czech Republic'],
             ['persian_name' => 'روسیه', 'english_name' => 'Russia'],
+            ['persian_name' => 'هند', 'english_name' => 'India'],
+            ['persian_name' => 'اسپانیا', 'english_name' => 'Spain'],
+            ['persian_name' => 'ترکیه', 'english_name' => 'Turkey'],
+            ['persian_name' => 'اتریش', 'english_name' => 'Austria'],
+            ['persian_name' => 'استرالیا', 'english_name' => 'Australia'],
+            ['persian_name' => 'هلند', 'english_name' => 'Netherlands'],
+            ['persian_name' => 'رومانی', 'english_name' => 'Romania'],
+            ['persian_name' => 'مالزی', 'english_name' => 'Malaysia'],
         ];
 
         foreach ($countries as $country) {
-            Country::firstOrCreate(
+            Country::updateOrCreate(
                 ['english_name' => $country['english_name']],
                 $country
             );
