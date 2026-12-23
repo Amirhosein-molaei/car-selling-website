@@ -64,12 +64,12 @@
                                             <path d="M19 18v2" />
                                         </svg></span>
                                     <div>
-                                        <span class="font-bold">{{ $post->car?->name ?? '—' }}</span>
-                                        <span class="block text-xs text-muted">{{ $post->company?->persian_name ?? '—' }}</span>
+                                        <span class="font-bold">{{ $post->car?->name ?? trim(($post->brand ?? '').' '.($post->model ?? '')) ?: '—' }}</span>
+                                        <span class="block text-xs text-muted">{{ $post->company?->persian_name ?? ($post->brand ?? '—') }}</span>
                                     </div>
                                 </div>
                             </td>
-                            <td class="td">{{ $post->user?->name ?? '—' }}</td>
+                            <td class="td">{{ $post->user?->name ?: ($post->user?->profileName() ?? '—') }}</td>
                             <td class="td">
                                 @if ($post->price !== null)
                                     <span class="font-bold">{{ number_format($post->price) }}</span>
@@ -139,7 +139,8 @@
                                                 </svg></button>
                                         </form>
                                     @endif
-                                    <form method="POST" action="{{ route('admin.post.destroy', $post) }}" class="inline"
+                                    @if (auth()->user()->isSuperAdmin())
+<form method="POST" action="{{ route('admin.post.destroy', $post) }}" class="inline"
                                         data-confirm-delete data-confirm-title="حذف آگهی"
                                         data-confirm-message="آگهی «{{ $post->label() }}» حذف شود؟ این عملیات قابل بازگشت نیست.">
                                         @csrf
@@ -156,6 +157,7 @@
                                                 <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                             </svg></button>
                                     </form>
+@endif
                                 </div>
                             </td>
                         </tr>

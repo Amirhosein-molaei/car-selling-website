@@ -82,7 +82,8 @@
                 <p
                     class="mb-2 mt-5 px-3.5 text-xs font-bold text-muted/70 first:mt-0 lg:group-data-[collapsed=true]/side:hidden">
                     مدیریت</p>
-                <a href="#" title="کاربران"
+                @if (auth()->user()->isSuperAdmin())
+                <a href="{{ route('admin.user.index') }}" title="کاربران"@if (request()->routeIs('admin.user.*')) aria-current="page"@endif
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -92,6 +93,7 @@
                         <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                         <circle cx="9" cy="7" r="4" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">کاربران</span></a>
+                @endif
                 <a href="#" title="برندها و مدل‌ها"
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
                         class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -177,15 +179,18 @@
                             d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
                         <circle cx="12" cy="12" r="3" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">تنظیمات</span></a>
-                <a href="login.html" title="خروج"
-                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
-                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="m16 17 5-5-5-5" />
-                        <path d="M21 12H9" />
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">خروج</span></a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" title="خروج"
+                        class="admin-link w-full lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                            class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="m16 17 5-5-5-5" />
+                            <path d="M21 12H9" />
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        </svg><span class="lg:group-data-[collapsed=true]/side:hidden">خروج</span></button>
+                </form>
             </nav>
         </aside>
 
@@ -242,7 +247,7 @@
                     </button>
                     <span
                         class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-navy-500 to-plum-700 text-sm font-black text-mint-300"
-                        title="مدیر سیستم">مدیر</span>
+                        title="{{ auth()->user()->fullName() }} — {{ auth()->user()->roleLabel() }}">{{ \Illuminate\Support\Str::substr(auth()->user()->fullName(), 0, 1) }}</span>
                 </div>
             </header>
 

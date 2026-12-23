@@ -18,8 +18,8 @@
                         <path d="M19 18v2" />
                     </svg></span>
                 <div>
-                    <h2 class="text-xl font-black">{{ $post->car?->name ?? 'آگهی' }}</h2>
-                    <p class="mt-1 text-sm text-muted">{{ $post->company?->persian_name ?? '—' }} · {{ $post->city }}</p>
+                    <h2 class="text-xl font-black">{{ $post->car?->name ?: ($post->label()) }}</h2>
+                    <p class="mt-1 text-sm text-muted">{{ $post->company?->persian_name ?? ($post->brand ?? '—') }} · {{ $post->city }}</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -43,7 +43,7 @@
                 <dt class="text-xs font-bold text-muted">فروشنده</dt>
                 <dd class="mt-2 font-bold">
                     @if ($post->user)
-                        {{ $post->user->name ?: '—' }}
+                        {{ $post->user->name ?: $post->user->profileName() }}
                         @if ($post->user->phone)
                             <span class="block text-xs font-medium text-muted" dir="ltr">{{ $post->user->phone }}</span>
                         @endif
@@ -69,6 +69,11 @@
                         <a href="{{ route('admin.car.show', $post->car) }}" class="accent-text hover:underline">{{ $post->car->name }}</a>
                         @if ($post->car->model)
                             <span class="block text-xs font-medium text-muted">{{ $post->car->model }}</span>
+                        @endif
+                    @elseif ($post->model)
+                        <span>{{ $post->model }}</span>
+                        @if ($post->year)
+                            <span class="block text-xs font-medium text-muted">{{ $post->year }}</span>
                         @endif
                     @else
                         —

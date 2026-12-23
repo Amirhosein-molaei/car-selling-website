@@ -3,7 +3,7 @@
 @section('title', 'درباره ما')
 
 @section('content')
-            <section
+            <sectionRevert 
                 class="relative overflow-hidden bg-gradient-to-bl from-navy-900 via-navy-700 to-plum-900 text-white">
                 <div aria-hidden="true"
                     class="absolute -top-24 right-1/4 h-72 w-72 animate-float rounded-full bg-mint-400/20 blur-3xl">

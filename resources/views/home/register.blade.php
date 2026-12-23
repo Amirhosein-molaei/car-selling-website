@@ -36,7 +36,7 @@
                         </form>
 
                         <p class="mt-6 text-center text-sm text-muted">
-                            قبلاً ثبت‌نام کرده‌ای؟ <a href="login.html"
+                            قبلاً ثبت‌نام کرده‌ای؟ <a href="{{ route('login') }}"
                                 class="accent-text font-bold hover:underline">وارد شو</a>
                         </p>
                     </div>

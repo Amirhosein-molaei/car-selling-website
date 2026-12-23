@@ -10,9 +10,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Guarded('id')]
 class Post extends Model
 {
-    use SoftDeletes, HasUuids;
+    use HasUuids, SoftDeletes;
 
     public const STATUS_NOT_APPROVED = 0;
+
     public const STATUS_APPROVED = 1;
 
     public const CANCELLATION_REASONS = [
@@ -27,6 +28,7 @@ class Post extends Model
     {
         return [
             'price' => 'integer',
+            'mileage' => 'integer',
             'has_painting' => 'integer',
             'status' => 'integer',
             'soled' => 'integer',
@@ -69,16 +71,27 @@ class Post extends Model
         return self::CANCELLATION_REASONS[$this->cancellation_reason] ?? '—';
     }
 
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
     public function label(): string
     {
-        $label = $this->car?->name ?? 'خودرو';
+        $label = $this->car?->name;
+
+        if (! $label) {
+            $label = trim(($this->brand ?? '').' '.($this->model ?? ''));
+        }
+
+        $label = $label !== '' ? $label : 'خودرو';
 
         if ($this->company) {
-            $label .= ' (' . $this->company->persian_name . ')';
+            $label .= ' ('.$this->company->persian_name.')';
         }
 
         if ($this->city) {
-            $label .= ' — ' . $this->city;
+            $label .= ' — '.$this->city;
         }
 
         return $label;

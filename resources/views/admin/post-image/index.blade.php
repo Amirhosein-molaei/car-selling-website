@@ -45,7 +45,8 @@
                                                 d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
                                             <circle cx="12" cy="12" r="3" />
                                         </svg></button>
-                                    <form method="POST" action="{{ route('admin.post-image.destroy', $postImage) }}" class="inline"
+                                    @if (auth()->user()->isSuperAdmin())
+<form method="POST" action="{{ route('admin.post-image.destroy', $postImage) }}" class="inline"
                                         data-confirm-delete data-confirm-title="حذف تصویر آگهی"
                                         data-confirm-message="این تصویر از آگهی «{{ $post->label() }}» حذف شود؟ این عملیات قابل بازگشت نیست.">
                                         @csrf
@@ -62,6 +63,7 @@
                                                 <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                             </svg></button>
                                     </form>
+@endif
                                 </div>
                             </td>
                         </tr>

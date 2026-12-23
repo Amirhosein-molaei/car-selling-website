@@ -3910,6 +3910,19 @@ body {
   transform: translateY(-0.125rem);
 }
 
+.btn-danger:focus-visible {
+  --tw-ring-color: rgb(244 63 94);
+}
+
+.dark .btn-danger {
+  background-color: rgb(225 29 72);
+  box-shadow: 0 10px 15px -3px rgb(244 63 94 / 0.25), 0 4px 6px -4px rgb(244 63 94 / 0.25);
+}
+
+.dark .btn-danger:hover {
+  background-color: rgb(244 63 94);
+}
+
 /* Image preview lightbox (post images). */
 .image-lightbox {
   position: relative;
@@ -3972,5 +3985,128 @@ body {
   .modal-panel,
   .image-lightbox {
     animation: none;
+  }
+}
+
+/* Utility classes used by newer Blade views. */
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.w-16 {
+  width: 4rem;
+}
+
+.w-20 {
+  width: 5rem;
+}
+
+.w-40 {
+  width: 10rem;
+}
+
+.h-14 {
+  height: 3.5rem;
+}
+
+.h-28 {
+  height: 7rem;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.min-w-\[48rem\] {
+  min-width: 48rem;
+}
+
+.min-w-\[56rem\] {
+  min-width: 56rem;
+}
+
+.min-w-\[60rem\] {
+  min-width: 60rem;
+}
+
+.max-w-\[16rem\] {
+  max-width: 16rem;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whitespace-pre-line {
+  white-space: pre-line;
+}
+
+.bg-bg\/50 {
+  background-color: rgb(var(--bg) / 0.5);
+}
+
+.border-mint-400\/40 {
+  border-color: rgb(74 222 154 / 0.4);
+}
+
+.bg-mint-400\/10 {
+  background-color: rgb(74 222 154 / 0.1);
+}
+
+.border-rose-500\/40 {
+  border-color: rgb(244 63 94 / 0.4);
+}
+
+.bg-rose-500\/10 {
+  background-color: rgb(244 63 94 / 0.1);
+}
+
+.border-amber-500\/40 {
+  border-color: rgb(245 158 11 / 0.4);
+}
+
+.bg-amber-500\/10 {
+  background-color: rgb(245 158 11 / 0.1);
+}
+
+.list-inside {
+  list-style-position: inside;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+
+.hover\:text-mint-300:hover {
+  --tw-text-opacity: 1;
+  color: rgb(134 239 192 / var(--tw-text-opacity, 1));
+}
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

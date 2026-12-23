@@ -29,7 +29,7 @@
     <div class="flex min-h-screen flex-col">
         <header class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-lg">
             <div class="container-site flex h-16 items-center gap-8">
-                <a href="index.html" class="group flex items-center gap-2 text-xl font-black">
+                <a href="{{ route('home') }}" class="group flex items-center gap-2 text-xl font-black">
                     <span
                         class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-navy-500 to-plum-700 text-mint-300 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
                         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -47,14 +47,14 @@
                 </a>
 
                 <nav class="hidden items-center gap-7 lg:flex">
-                    <a href="cars.html" class="nav-link">خرید خودرو</a>
-                    <a href="index.html#sell" class="nav-link">فروش خودرو</a>
-                    <a href="index.html#services" class="nav-link">خدمات</a>
-                    <a href="about.html" class="nav-link">درباره ما</a>
+                    <a href="{{ route('home') }}#featured" class="nav-link">خرید خودرو</a>
+                    <a href="{{ route('home') }}#sell" class="nav-link">فروش خودرو</a>
+                    <a href="{{ route('home') }}#services" class="nav-link">خدمات</a>
+                    <a href="{{ route('home') }}#about" class="nav-link">درباره ما</a>
                 </nav>
 
                 <div class="ms-auto flex items-center gap-2">
-                    <a href="index.html#sell" class="btn btn-primary hidden sm:inline-flex">
+                    <a href="{{ route('home') }}#sell" class="btn btn-primary hidden sm:inline-flex">
                         <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             aria-hidden="true">
@@ -64,7 +64,16 @@
                         ثبت آگهی
                     </a>
 
-                    <a href="@yield('account-href', 'login.html')" class="btn btn-ghost hidden sm:inline-flex">@yield('account-label', 'ورود / ثبت‌نام')</a>
+                    @auth
+                        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}"
+                            class="btn btn-ghost hidden sm:inline-flex">داشبورد</a>
+                        <form method="POST" action="{{ route('logout') }}" class="hidden sm:inline-flex">
+                            @csrf
+                            <button type="submit" class="btn btn-danger">خروج</button>
+                        </form>
+                    @else
+                        <a href="@yield('account-href', route('login'))" class="btn btn-ghost hidden sm:inline-flex">@yield('account-label', 'ورود / ثبت‌نام')</a>
+                    @endauth
 
                     <button type="button" data-menu-toggle aria-label="منو" aria-expanded="false"
                         aria-controls="mobile-menu"
@@ -113,21 +122,30 @@
                 class="grid grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 data-[open=true]:grid-rows-[1fr] lg:hidden">
                 <div class="min-h-0">
                     <div class="container-site flex flex-col gap-1 border-t border-line py-3">
-                        <a href="cars.html" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
+                        <a href="{{ route('home') }}#featured" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
                             خرید خودرو
                         </a>
-                        <a href="index.html#sell" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
+                        <a href="{{ route('home') }}#sell" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
                             فروش خودرو
                         </a>
-                        <a href="index.html#services"
+                        <a href="{{ route('home') }}#services"
                             class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
                             خدمات
                         </a>
-                        <a href="about.html" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
+                        <a href="{{ route('home') }}#about" class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface">
                             درباره ما
                         </a>
 
-                        <a href="@yield('account-href', 'login.html')" class="btn btn-ghost mt-2 sm:hidden">@yield('account-label', 'ورود / ثبت‌نام')</a>
+                        @auth
+                            <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}"
+                                class="btn btn-ghost mt-2 sm:hidden">داشبورد</a>
+                            <form method="POST" action="{{ route('logout') }}" class="mt-1 sm:hidden">
+                                @csrf
+                                <button type="submit" class="btn btn-danger w-full">خروج</button>
+                            </form>
+                        @else
+                            <a href="@yield('account-href', route('login'))" class="btn btn-ghost mt-2 sm:hidden">@yield('account-label', 'ورود / ثبت‌نام')</a>
+                        @endauth
                     </div>
                 </div>
             </nav>
@@ -140,7 +158,7 @@
         <footer id="about" class="border-t border-line bg-surface">
             <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-5">
                 <div class="lg:col-span-2">
-                    <a href="index.html" class="group flex items-center gap-2 text-xl font-black">
+                    <a href="{{ route('home') }}" class="group flex items-center gap-2 text-xl font-black">
                         <span
                             class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-navy-500 to-plum-700 text-mint-300 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
                             <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
