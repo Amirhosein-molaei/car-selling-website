@@ -4,10 +4,11 @@
 @endphp
 
 @if (($variant ?? 'card') === 'card')
-    <form method="POST" action="{{ route('favorites.toggle', $post) }}" class="absolute left-3 top-3 z-10">
+    <form method="POST" action="{{ route('favorites.toggle', $post) }}"
+        class="absolute left-3 top-3 z-10" style="inset-inline-start: auto; inset-inline-end: 0.75rem;">
         @csrf
         <button type="submit" aria-label="{{ $label }}" aria-pressed="{{ $isFavorite ? 'true' : 'false' }}"
-            class="grid h-9 w-9 place-items-center rounded-full shadow backdrop-blur transition hover:scale-110 {{ $isFavorite ? 'bg-white text-plum-700' : 'bg-black/25 text-white hover:bg-white hover:text-plum-700' }}">
+            class="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/35 text-white shadow backdrop-blur transition hover:scale-110 hover:bg-white hover:text-rose-500 {{ $isFavorite ? '!bg-white !text-rose-500' : '' }}">
             <svg class="h-4 w-4 {{ $isFavorite ? 'fill-current' : '' }}" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
@@ -20,7 +21,7 @@
     <form method="POST" action="{{ route('favorites.toggle', $post) }}">
         @csrf
         <button type="submit" aria-label="{{ $label }}" aria-pressed="{{ $isFavorite ? 'true' : 'false' }}"
-            class="grid h-10 w-10 place-items-center rounded-xl border border-line transition hover:border-mint-400 hover:text-mint-600 dark:hover:text-mint-400 {{ $isFavorite ? 'border-plum-500 text-plum-500' : '' }}">
+            class="favorite-detail-btn {{ $isFavorite ? 'is-favorite' : '' }}">
             <svg class="h-5 w-5 {{ $isFavorite ? 'fill-current' : '' }}" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">

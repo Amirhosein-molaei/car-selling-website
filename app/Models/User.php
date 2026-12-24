@@ -91,6 +91,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Post::class, 'favorites')->withTimestamps();
     }
 
+    public function supportConversations()
+    {
+        return $this->hasMany(SupportConversation::class)->latest('id');
+    }
+
     public function roleLabel(): string
     {
         if ($this->isOwner()) {

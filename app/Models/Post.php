@@ -16,6 +16,10 @@ class Post extends Model
 
     public const STATUS_APPROVED = 1;
 
+    public const TYPE_CAR = 'car';
+
+    public const TYPE_MOTORCYCLE = 'motorcycle';
+
     public const CANCELLATION_REASONS = [
         1 => 'فروش در سایت',
         2 => 'فروش در جای دیگر',
@@ -62,6 +66,23 @@ class Post extends Model
         return (int) $this->status === self::STATUS_APPROVED;
     }
 
+    public function isMotorcycle(): bool
+    {
+        return $this->vehicle_type === self::TYPE_MOTORCYCLE;
+    }
+
+    public function vehicleLabel(): string
+    {
+        return $this->isMotorcycle() ? 'موتورسیکلت' : 'خودرو';
+    }
+
+    public function publicUrl(): string
+    {
+        return $this->isMotorcycle()
+            ? route('home.motorcycle', $this)
+            : route('home.car', $this);
+    }
+
     public function cancellationReasonLabel(): ?string
     {
         if ($this->cancellation_reason === null) {
@@ -84,7 +105,7 @@ class Post extends Model
             $label = trim(($this->brand ?? '').' '.($this->model ?? ''));
         }
 
-        $label = $label !== '' ? $label : 'خودرو';
+        $label = $label !== '' ? $label : $this->vehicleLabel();
 
         if ($this->company) {
             $label .= ' ('.$this->company->persian_name.')';

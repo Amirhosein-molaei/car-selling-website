@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b26"/>
+      <stop offset="0.35" stop-color="#2b1a5e"/>
+      <stop offset="0.62" stop-color="#b14b7d"/>
+      <stop offset="0.8" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#0c2338"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7cc"/>
+      <stop offset="0.35" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2a5e"/>
+      <stop offset="1" stop-color="#04101f"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1a45"/>
+      <stop offset="1" stop-color="#050816"/>
+    </linearGradient>
+    <linearGradient id="seaRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2452"/>
+      <stop offset="1" stop-color="#060a1c"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="mBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="mBlur2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#mSky)"/>
+  <circle cx="1150" cy="470" r="250" fill="url(#sun)"/>
+  <circle cx="1150" cy="470" r="72" fill="#fff3c4" opacity="0.95"/>
+
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="140" cy="80" r="1.5"/><circle cx="330" cy="140" r="1.1"/><circle cx="520" cy="60" r="1.3"/>
+    <circle cx="700" cy="130" r="1"/><circle cx="890" cy="70" r="1.4"/><circle cx="1080" cy="150" r="1"/>
+    <circle cx="1280" cy="90" r="1.3"/><circle cx="1450" cy="160" r="1.1"/>
+  </g>
+
+  <g opacity="0.65">
+    <path d="M0 500 C200 420 380 460 560 500 L560 560 L0 560 Z" fill="#161541"/>
+    <path d="M1040 520 C1220 470 1420 500 1600 470 L1600 560 L1040 560 Z" fill="#141340"/>
+  </g>
+
+  <rect x="0" y="545" width="1600" height="150" fill="url(#sea)"/>
+  <g fill="#fbbf24" opacity="0.65">
+    <rect x="1100" y="566" width="100" height="5" rx="2.5"/>
+    <rect x="1070" y="590" width="150" height="4" rx="2"/>
+    <rect x="1120" y="612" width="70" height="4" rx="2"/>
+    <rect x="1040" y="636" width="180" height="4" rx="2"/>
+    <rect x="1110" y="660" width="96" height="4" rx="2"/>
+  </g>
+
+  <path d="M0 660 C260 620 430 690 640 700 C900 712 1080 640 1600 680 L1600 900 L0 900 Z" fill="url(#cliff)"/>
+  <path d="M700 700 C900 680 1150 700 1600 720 L1600 900 L360 900 Z" fill="url(#seaRoad)"/>
+  <path d="M900 704 C1100 694 1320 706 1600 726" stroke="#fbbf24" stroke-opacity="0.9" stroke-width="8"/>
+  <path d="M900 704 C1100 694 1320 706 1600 726" stroke="#fff7cc" stroke-opacity="0.5" stroke-width="2"/>
+
+  <g filter="url(#mBlur2)" opacity="0.8">
+    <path d="M60 720 C360 660 560 720 860 700" stroke="url(#streak)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M1470 760 C1200 720 1000 768 760 740" stroke="url(#streak)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <ellipse cx="280" cy="760" rx="420" ry="160" fill="#0ea5e9" opacity="0.14" filter="url(#mBlur)"/>
+  <ellipse cx="1380" cy="790" rx="420" ry="160" fill="#f59e0b" opacity="0.18" filter="url(#mBlur)"/>
+
+  <rect width="1600" height="900" fill="#030616" opacity="0.4"/>
+</svg>

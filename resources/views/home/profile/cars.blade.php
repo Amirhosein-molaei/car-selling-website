@@ -19,7 +19,8 @@
             <div data-reveal class="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 class="text-2xl font-black sm:text-3xl">آگهی‌های من</h1>
-                    <p class="mt-2 text-sm text-muted"><span class="accent-text font-bold">{{ $toFa(number_format($posts->total())) }}</span> آگهی ثبت کرده‌ای</p>
+                    <p class="mt-2 text-sm text-muted"><span class="accent-text font-bold">{{ $toFa(number_format($posts->total())) }}</span>
+                        آگهی {{ $type === 'motorcycle' ? 'موتورسیکلت' : 'خودرو' }} ثبت کرده‌ای</p>
                 </div>
                 <a href="{{ route('dashboard.car-create') }}" class="btn btn-primary"><svg class="h-4 w-4"
                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -27,6 +28,21 @@
                         <path d="M5 12h14" />
                         <path d="M12 5v14" />
                     </svg>ثبت آگهی جدید</a>
+            </div>
+
+            <div class="search-tabs" role="tablist" aria-label="نوع آگهی">
+                <a href="{{ route('dashboard.cars', ['type' => 'car']) }}"
+                    class="search-tab {{ $type === 'car' ? 'is-active' : '' }}"
+                    @if ($type === 'car') aria-current="page" @endif>
+                    خودروها
+                    <span>({{ $toFa($counts['car']) }})</span>
+                </a>
+                <a href="{{ route('dashboard.cars', ['type' => 'motorcycle']) }}"
+                    class="search-tab {{ $type === 'motorcycle' ? 'is-active' : '' }}"
+                    @if ($type === 'motorcycle') aria-current="page" @endif>
+                    موتورسیکلت‌ها
+                    <span>({{ $toFa($counts['motorcycle']) }})</span>
+                </a>
             </div>
 
             @if (session('success'))
@@ -51,22 +67,9 @@
                                 <img src="{{ Storage::disk('public')->url($post->images->first()->address) }}"
                                     alt="{{ $post->label() }}" class="h-full w-full object-cover">
                             @else
-                                <svg class="w-4/5 max-w-48 transition-transform duration-500 group-hover:scale-110"
-                                    viewBox="0 0 244 92" fill="none" aria-hidden="true">
-                                    <ellipse cx="122" cy="86" rx="104" ry="5" fill="black" opacity="0.25" />
-                                    <path fill="currentColor"
-                                        d="M10 62c0-12 8-16 24-19l28-5c12-14 30-22 56-22h32c20 0 34 8 48 22l22 5c10 2 14 9 14 19v4c0 3-2 4-5 4h-23a20 20 0 0 0-40 0H84a20 20 0 0 0-40 0H15c-3 0-5-1-5-4Z" />
-                                    <path fill="black" opacity="0.35"
-                                        d="M72 38c10-10 24-16 44-16h8v16Zm58-16h20c14 0 26 6 36 16h-56Z" />
-                                    <g fill="#0b1437">
-                                        <circle cx="64" cy="70" r="15" />
-                                        <circle cx="186" cy="70" r="15" />
-                                    </g>
-                                    <g fill="white" opacity="0.85">
-                                        <circle cx="64" cy="70" r="6" />
-                                        <circle cx="186" cy="70" r="6" />
-                                    </g>
-                                </svg>
+                                @include($post->isMotorcycle() ? 'home.partials.motorcycle-icon' : 'home.partials.car-icon', [
+                                    'class' => 'w-4/5 max-w-48 transition-transform duration-500 group-hover:scale-110',
+                                ])
                             @endif
                         </div>
 
@@ -165,7 +168,7 @@
                                 <path d="M5 18v2" />
                                 <path d="M19 18v2" />
                             </svg></span>
-                        <p class="font-bold">هنوز آگهی ثبت نکرده‌ای</p>
+                        <p class="font-bold">هنوز آگهی {{ $type === 'motorcycle' ? 'موتورسیکلت' : 'خودرو' }} ثبت نکرده‌ای</p>
                         <p class="text-sm text-muted">اولین آگهی‌ات را ثبت کن تا خریدارها آن را ببینند.</p>
                         <a href="{{ route('dashboard.car-create') }}" class="btn btn-primary">ثبت آگهی جدید</a>
                     </div>

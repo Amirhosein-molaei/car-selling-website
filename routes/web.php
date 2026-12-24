@@ -3,21 +3,24 @@
 use App\Http\Controllers\Admin\CarController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\MotorcycleController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PostImageController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SupportController as AdminSupportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPostController;
+use App\Http\Controllers\SupportController;
 use App\Models\Post;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // ADMIN ROUTES
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'admin.deletes'])->group(function () {
-    Route::get('dashboard', fn () => view('admin.index'))->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('company', CompanyController::class);
     Route::resource('country', CountryController::class);
     Route::resource('car', CarController::class);
@@ -29,6 +32,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'admin.dele
     Route::delete('post-image/{postImage}', [PostImageController::class, 'destroy'])->name('post-image.destroy');
     Route::resource('menu', MenuController::class);
     Route::resource('setting', SettingController::class);
+
+    // Support conversations: list, reply, finish and reopen.
+    Route::get('support', [AdminSupportController::class, 'index'])->name('support.index');
+    Route::get('support/{conversation}', [AdminSupportController::class, 'show'])->name('support.show');
+    Route::post('support/{conversation}/reply', [AdminSupportController::class, 'reply'])->name('support.reply');
+    Route::post('support/{conversation}/finish', [AdminSupportController::class, 'finish'])->name('support.finish');
 
     // Users and permissions: super admins manage admins, the owner manages super admins.
     Route::middleware('superadmin')->group(function () {
@@ -49,26 +58,45 @@ Route::get('/', function () {
 
     $featuredPosts = Post::query()
         ->where('status', Post::STATUS_APPROVED)
+        ->where('vehicle_type', Post::TYPE_CAR)
         ->with(['images', 'car', 'company'])
         ->latest()
         ->take(8)
+        ->get();
+
+    $motorcyclePosts = Post::query()
+        ->where('status', Post::STATUS_APPROVED)
+        ->where('vehicle_type', Post::TYPE_MOTORCYCLE)
+        ->with(['images', 'car', 'company'])
+        ->latest()
+        ->take(4)
         ->get();
 
     $favoriteIds = Auth::check()
         ? Auth::user()->favorites()->pluck('posts.id')->all()
         : [];
 
-    return view('home.index', compact('featuredPosts', 'favoriteIds'));
+    return view('home.index', compact('featuredPosts', 'motorcyclePosts', 'favoriteIds'));
 })->name('home');
 
 // Public posts list and details.
 Route::get('/cars', [PublicPostController::class, 'index'])->name('home.cars');
 Route::get('/cars/{post}', [PublicPostController::class, 'show'])->name('home.car');
+Route::get('/motorcycles', [PublicPostController::class, 'motorcycles'])->name('home.motorcycles');
+Route::get('/motorcycles/{post}', [PublicPostController::class, 'show'])->name('home.motorcycle');
 
 // Public favorite toggle. Guests are sent to the login page by the auth middleware.
 Route::post('/favorites/{post}', [ProfileController::class, 'toggleFavorite'])
     ->middleware('auth')
     ->name('favorites.toggle');
+
+// Support chat: messages for the support team. Logged in users only.
+Route::middleware('auth')->prefix('support')->name('support.')->group(function () {
+    Route::get('/', [SupportController::class, 'chat'])->name('chat');
+    Route::get('messages', [SupportController::class, 'messages'])->name('messages');
+    Route::post('messages', [SupportController::class, 'store'])->name('messages.store');
+    Route::get('attachments/{message}', [SupportController::class, 'attachment'])->name('attachment');
+});
 
 Route::get('/c', function () {
     return view('company.create');
@@ -87,6 +115,8 @@ Route::middleware('dashboard.auth')->prefix('dashboard')->group(function () {
     Route::get('cars/{post}', [ProfileController::class, 'car'])->name('dashboard.car');
     Route::get('favorites', [ProfileController::class, 'favorites'])->name('dashboard.favorites');
     Route::post('favorites/{post}', [ProfileController::class, 'toggleFavorite'])->name('dashboard.favorite.toggle');
+    Route::get('messages', [ProfileController::class, 'messages'])->name('dashboard.messages');
+    Route::delete('messages/{conversation}', [ProfileController::class, 'destroyConversation'])->name('dashboard.messages.destroy');
 });
 
 require __DIR__.'/auth.php';

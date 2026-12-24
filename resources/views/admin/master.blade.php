@@ -13,10 +13,13 @@
         })();
     </script>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/support.css') }}">
     <script src="{{ asset('js/onceInView.js') }}" defer></script>
     <script src="{{ asset('js/theme.js') }}" defer></script>
     <script src="{{ asset('js/reveal.js') }}" defer></script>
     <script src="{{ asset('js/counters.js') }}" defer></script>
+    <script src="{{ asset('js/cursor.js') }}" defer></script>
     <script src="{{ asset('js/admin.js') }}" defer></script>
     @stack('scripts')
 </head>
@@ -30,18 +33,10 @@
             class="group/side fixed inset-y-0 right-0 z-50 flex w-64 translate-x-full flex-col border-l border-line bg-surface transition-all duration-300 data-[open=true]:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:data-[collapsed=true]:w-20">
             <div
                 class="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5 lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0">
-                <span
-                    class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-navy-500 to-plum-700 text-mint-300"><svg
-                        class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
-                        <path d="M7 14h.01" />
-                        <path d="M17 14h.01" />
-                        <rect width="18" height="8" x="3" y="10" rx="2" />
-                        <path d="M5 18v2" />
-                        <path d="M19 18v2" />
-                    </svg></span>
+                <span class="logo-mark shrink-0 !h-10 !w-10">
+                    <img class="logo-badge" src="{{ asset('images/car-badge.jpg') }}" alt="ماشین‌بان"
+                        width="256" height="256" decoding="async">
+                </span>
                 <span class="text-lg font-black lg:group-data-[collapsed=true]/side:hidden">ماشین‌بان <span
                         class="block text-xs font-bold text-muted">پنل مدیریت</span></span>
             </div>
@@ -145,6 +140,13 @@
                         <path d="M9 13h6" />
                         <path d="M9 17h6" />
                     </svg><span class="lg:group-data-[collapsed=true]/side:hidden">آگهی‌ها</span></a>
+                <a href="{{ route('admin.support.index') }}" title="پشتیبانی"@if (request()->routeIs('admin.support.*')) aria-current="page"@endif
+                    class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg
+                        class="h-5 w-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg><span class="lg:group-data-[collapsed=true]/side:hidden">پشتیبانی</span></a>
                 
                 <a href="#" title="گزارش‌ها"
                     class="admin-link lg:group-data-[collapsed=true]/side:justify-center lg:group-data-[collapsed=true]/side:px-0"><svg

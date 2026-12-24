@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\SupportConversation;
+use App\Models\SupportMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -40,13 +42,91 @@ class ProfileController extends Controller
      */
     public function cars(Request $request): View
     {
+        $type = $request->query('type') === Post::TYPE_MOTORCYCLE
+            ? Post::TYPE_MOTORCYCLE
+            : Post::TYPE_CAR;
+
+        $counts = [
+            Post::TYPE_CAR => $request->user()->posts()->where('vehicle_type', Post::TYPE_CAR)->count(),
+            Post::TYPE_MOTORCYCLE => $request->user()->posts()->where('vehicle_type', Post::TYPE_MOTORCYCLE)->count(),
+        ];
+
         $posts = $request->user()
             ->posts()
+            ->where('vehicle_type', $type)
             ->withCount('images')
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('home.profile.cars', compact('posts'));
+        return view('home.profile.cars', compact('posts', 'type', 'counts'));
+    }
+
+    /**
+     * The user's support messages page with a tab for each status.
+     */
+    public function messages(Request $request): View
+    {
+        $allowed = [
+            SupportConversation::STATUS_UNSEEN,
+            SupportConversation::STATUS_SEEN,
+            SupportConversation::STATUS_ANSWERED,
+            SupportConversation::STATUS_FINISHED,
+        ];
+
+        $status = (string) $request->query('status', '');
+
+        if (! in_array($status, $allowed, true)) {
+            $status = '';
+        }
+
+        $base = SupportConversation::query()->where('user_id', $request->user()->id);
+
+        $counts = [
+            'all' => (clone $base)->count(),
+            'unseen' => (clone $base)->where('status', SupportConversation::STATUS_UNSEEN)->count(),
+            'seen' => (clone $base)->where('status', SupportConversation::STATUS_SEEN)->count(),
+            'answered' => (clone $base)->where('status', SupportConversation::STATUS_ANSWERED)->count(),
+            'finished' => (clone $base)->where('status', SupportConversation::STATUS_FINISHED)->count(),
+        ];
+
+        $conversations = $base
+            ->with(['messages' => fn ($query) => $query->orderBy('id')->with(['admin.user', 'superAdmin.user'])])
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->latest('id')
+            ->get();
+
+        return view('home.profile.messages', compact('conversations', 'counts', 'status'));
+    }
+
+    /**
+     * Delete a conversation before the support team replies to it.
+     */
+    public function destroyConversation(Request $request, SupportConversation $conversation): RedirectResponse
+    {
+        abort_unless($conversation->user_id === $request->user()->id, 403);
+
+        $hasAdminReply = $conversation->messages()
+            ->where('sender', SupportMessage::SENDER_ADMIN)
+            ->exists();
+
+        if ($hasAdminReply || ! in_array($conversation->status, [
+            SupportConversation::STATUS_UNSEEN,
+            SupportConversation::STATUS_SEEN,
+        ], true)) {
+            return back()->with('error', 'این گفتگو پاسخ داده شده و قابل حذف نیست.');
+        }
+
+        foreach ($conversation->messages as $message) {
+            if ($message->image_path) {
+                Storage::disk('local')->delete($message->image_path);
+            }
+        }
+
+        $conversation->messages()->delete();
+        $conversation->delete();
+
+        return back()->with('success', 'گفتگو حذف شد.');
     }
 
     /**
@@ -66,6 +146,7 @@ class ProfileController extends Controller
         $user = $request->user();
 
         $post = $user->posts()->create([
+            'vehicle_type' => $data['vehicle_type'] ?? Post::TYPE_CAR,
             'brand' => $data['brand'],
             'model' => $data['model'],
             'year' => $data['year'],
@@ -130,6 +211,7 @@ class ProfileController extends Controller
         $data = $this->validatePost($request);
 
         $post->update([
+            'vehicle_type' => $data['vehicle_type'] ?? Post::TYPE_CAR,
             'brand' => $data['brand'],
             'model' => $data['model'],
             'year' => $data['year'],
@@ -277,6 +359,7 @@ class ProfileController extends Controller
         ]);
 
         return $request->validate([
+            'vehicle_type' => ['nullable', 'string', 'in:car,motorcycle'],
             'brand' => ['required', 'string', 'max:100'],
             'model' => ['required', 'string', 'max:100'],
             'year' => ['required', 'string', 'max:20'],

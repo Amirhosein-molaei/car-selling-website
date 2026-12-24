@@ -93,6 +93,60 @@
         </div>
     </div>
 
+    @if (auth()->user()->isSuperAdmin())
+        @php
+            $chartColors = ['#6d5dfc', '#0f766e', '#f59e0b', '#38bdf8', '#f43f5e', '#8b5cf6', '#14b8a6', '#ec4899'];
+            $replyTotal = array_sum(array_column($replyStats, 'count'));
+            $accumulated = 0;
+            $replySegments = [];
+            foreach ($replyStats as $index => $row) {
+                $start = $replyTotal > 0 ? ($accumulated / $replyTotal) * 360 : 0;
+                $accumulated += $row['count'];
+                $end = $replyTotal > 0 ? ($accumulated / $replyTotal) * 360 : 0;
+                $replySegments[] = [
+                    'name' => $row['name'],
+                    'count' => $row['count'],
+                    'percent' => $replyTotal > 0 ? round(($row['count'] / $replyTotal) * 100, 1) : 0,
+                    'color' => $chartColors[$index % count($chartColors)],
+                    'start' => $start,
+                    'end' => $end,
+                ];
+            }
+            $replyGradient = $replyTotal > 0
+                ? 'conic-gradient(' . collect($replySegments)->map(fn ($segment) => "{$segment['color']} {$segment['start']}deg {$segment['end']}deg")->implode(', ') . ')'
+                : 'conic-gradient(rgb(var(--line)) 0deg 360deg)';
+        @endphp
+
+        <section data-reveal class="card reveal p-6" data-admin-reply-chart>
+            <h2 class="text-lg font-black">پاسخ‌های مدیران</h2>
+            <p class="mb-5 mt-1 text-xs text-muted">تعداد پیام‌های پاسخ‌داده‌شده توسط هر مدیر</p>
+
+            @if ($replyTotal > 0)
+                <div class="flex flex-wrap items-center justify-center gap-8">
+                    <div class="support-donut" style="background: {{ $replyGradient }}" role="img"
+                        aria-label="نمودار تعداد پاسخ‌های هر مدیر">
+                        <div class="support-donut__hole">
+                            <p class="text-xl font-black">{{ number_format($replyTotal) }}</p>
+                            <p class="text-xs text-muted">پاسخ</p>
+                        </div>
+                    </div>
+                    <ul class="min-w-[14rem] space-y-3 text-sm">
+                        @foreach ($replySegments as $segment)
+                            <li class="flex items-center gap-2">
+                                <span class="h-2.5 w-2.5 rounded-full" style="background: {{ $segment['color'] }}"></span>
+                                <span class="font-bold">{{ $segment['name'] }}</span>
+                                <span class="ms-auto font-bold">{{ number_format($segment['count']) }}</span>
+                                <span class="w-12 text-xs text-muted">{{ $segment['percent'] }}٪</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @else
+                <p class="text-sm text-muted">هنوز پاسخی ثبت نشده است.</p>
+            @endif
+        </section>
+    @endif
+
     <div class="grid gap-6 lg:grid-cols-3">
         <section data-reveal class="card reveal p-6 lg:col-span-2">
             <h2 class="text-lg font-black">فروش و آگهی‌ها</h2>

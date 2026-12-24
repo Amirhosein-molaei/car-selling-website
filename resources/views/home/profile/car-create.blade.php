@@ -6,6 +6,7 @@
 
 @push('scripts')
     <script src="{{ asset('js/imagePreview.js') }}" defer></script>
+    <script src="{{ asset('js/vehicleType.js') }}" defer></script>
 @endpush
 
 @section('content')
@@ -13,15 +14,28 @@
         $editing = isset($post);
         $title = $editing ? 'ویرایش آگهی' : 'ثبت آگهی جدید';
         $selectedFeatures = old('features', $editing && $post->options ? array_filter(array_map('trim', explode('،', $post->options))) : []);
-        $brands = ['پژو', 'سمند', 'تویوتا', 'هیوندای', 'کیا', 'رنو', 'چری', 'جک', 'سایپا', 'ام‌وی‌ام'];
-        $models = ['۲۰۶', '۲۰۷', 'پارس', '۴۰۵', 'سمند', 'دنا', 'رانا', 'تیبا', 'ساینا', 'شاهین', 'سراتو', 'توسان', 'تیگو ۸ پرو', 'کمری', 'ساندرو'];
+        $carBrands = ['پژو', 'سمند', 'تویوتا', 'هیوندای', 'کیا', 'رنو', 'چری', 'جک', 'سایپا', 'ام‌وی‌ام'];
+        $carModels = ['۲۰۶', '۲۰۷', 'پارس', '۴۰۵', 'سمند', 'دنا', 'رانا', 'تیبا', 'ساینا', 'شاهین', 'سراتو', 'توسان', 'تیگو ۸ پرو', 'کمری', 'ساندرو'];
+        $carBodies = ['سدان', 'شاسی‌بلند', 'هاچ‌بک', 'کوپه', 'وانت'];
+        $motoBrands = ['هوندا', 'یاماها', 'سوزوکی', 'کاوازاکی', 'BMW', 'KTM', 'دوکاتی', 'بنلی', 'پالس', 'آپاچی', 'ام‌وی‌ام', 'هارلی دیویدسون'];
+        $motoModels = ['CBR', 'R1', 'GSX', 'نینجا', 'پالس ۲۰۰', 'آپاچی ۲۰۰', 'بنلی ۲۵۰', 'KTM 390', 'اسکوتر', 'ولار'];
+        $motoBodies = ['اسپرت', 'استریت', 'آفرود', 'کروزر', 'اسکوتر'];
+        $brands = array_values(array_unique(array_merge($carBrands, $motoBrands)));
+        $models = array_values(array_unique(array_merge($carModels, $motoModels)));
+        $bodies = array_values(array_unique(array_merge($carBodies, $motoBodies)));
         $years = ['۱۴۰۳', '۱۴۰۲', '۱۴۰۱', '۱۴۰۰', '۱۳۹۹', '۱۳۹۸', '۱۳۹۷', '۱۳۹۶', '۱۳۹۵', '۱۳۹۴', '۱۳۹۳', '۱۳۹۲', '۱۳۹۱', '۱۳۹۰'];
         $cities = ['تهران', 'اصفهان', 'شیراز', 'مشهد', 'تبریز', 'کرج'];
-        $bodies = ['سدان', 'شاسی‌بلند', 'هاچ‌بک', 'کوپه', 'وانت'];
+        $currentType = old('vehicle_type', $post->vehicle_type ?? 'car');
         $fuels = ['بنزین', 'دوگانه‌سوز', 'هیبرید', 'برقی', 'دیزل'];
+        $motoFuels = ['بنزین', 'برقی'];
         $gearboxes = ['اتوماتیک', 'دنده‌ای'];
         $colors = ['سفید' => '#ffffff', 'مشکی' => '#111827', 'نقره‌ای' => '#c0c5ce', 'خاکستری' => '#6b7280', 'آبی' => '#2a4699', 'قرمز' => '#b91c1c'];
-        $features = ['سقف پانوراما', 'دوربین دنده عقب', 'کروز کنترل', 'سنسور پارک', 'صندلی گرم‌کن‌دار', 'کیلس استارت'];
+        $carFeatures = ['سقف پانوراما', 'دوربین دنده عقب', 'کروز کنترل', 'سنسور پارک', 'صندلی گرم‌کن‌دار'];
+        $motoFeatures = ['کیلس استارت', 'ABS', 'کلاچ ضدلغزش', 'گرمکن دسته', 'پایه‌ی گوشی'];
+        $features = array_merge($carFeatures, $motoFeatures);
+        $vehicleOf = fn (string $item, array $carItems, array $motoItems): string => in_array($item, $carItems, true) && in_array($item, $motoItems, true)
+            ? 'both'
+            : (in_array($item, $motoItems, true) ? 'motorcycle' : 'car');
         $currentBrand = old('brand', $post->brand ?? '');
         $currentModel = old('model', $post->model ?? '');
         $currentYear = old('year', $post->year ?? '');
@@ -37,8 +51,12 @@
 
         <div class="min-w-0 space-y-6">
             <div data-reveal class="reveal">
-                <h1 class="text-2xl font-black sm:text-3xl">{{ $title }}</h1>
-                <p class="mt-2 text-sm text-muted">مشخصات خودرو را کامل وارد کن تا آگهی‌ات سریع‌تر دیده شود.</p>
+                <h1 class="text-2xl font-black sm:text-3xl" data-vehicle-text
+                    data-text-car="{{ $editing ? 'ویرایش آگهی خودرو' : 'ثبت آگهی خودرو' }}"
+                    data-text-moto="{{ $editing ? 'ویرایش آگهی موتورسیکلت' : 'ثبت آگهی موتورسیکلت' }}">{{ $title }}</h1>
+                <p class="mt-2 text-sm text-muted" data-vehicle-text
+                    data-text-car="مشخصات خودرو را کامل وارد کن تا آگهی‌ات سریع‌تر دیده شود."
+                    data-text-moto="مشخصات موتورسیکلت را کامل وارد کن تا آگهی‌ات سریع‌تر دیده شود.">مشخصات خودرو را کامل وارد کن تا آگهی‌ات سریع‌تر دیده شود.</p>
             </div>
 
             @if ($errors->any())
@@ -52,7 +70,7 @@
             @endif
 
             <form method="POST" action="{{ $editing ? route('dashboard.car-update', $post) : route('dashboard.car-store') }}"
-                enctype="multipart/form-data" class="space-y-6">
+                enctype="multipart/form-data" class="space-y-6" data-vehicle-form>
                 @csrf
                 @if ($editing)
                     @method('PATCH')
@@ -61,24 +79,35 @@
                 <section data-reveal class="card reveal p-6">
                     <h2 class="mb-6 flex items-center gap-3 text-lg font-black">
                         <span class="grid h-8 w-8 place-items-center rounded-lg bg-mint-400 text-sm text-navy-900">۱</span>
-                        مشخصات خودرو
+                        مشخصات <span data-vehicle-word>{{ $currentType === 'motorcycle' ? 'موتورسیکلت' : 'خودرو' }}</span>
                     </h2>
                     <div class="grid gap-5 sm:grid-cols-2">
+                        <fieldset class="sm:col-span-2">
+                            <legend class="mb-2 text-xs font-bold text-muted">نوع وسیله</legend>
+                            <div class="flex flex-wrap gap-2">
+                                <label><input type="radio" name="vehicle_type" value="car" class="peer sr-only"
+                                        @checked($currentType !== 'motorcycle')><span class="chip">خودرو</span></label>
+                                <label><input type="radio" name="vehicle_type" value="motorcycle" class="peer sr-only"
+                                        @checked($currentType === 'motorcycle')><span class="chip">موتورسیکلت</span></label>
+                            </div>
+                        </fieldset>
                         <label class="block">
                             <span class="mb-2 block text-xs font-bold text-muted">برند</span>
-                            <select name="brand" required class="field">
+                            <select name="brand" required class="field" data-vehicle-select>
                                 <option value="">انتخاب کن</option>
                                 @foreach (array_unique(array_merge($brands, $currentBrand ? [$currentBrand] : [])) as $brand)
-                                    <option value="{{ $brand }}" @selected($currentBrand === $brand)>{{ $brand }}</option>
+                                    <option value="{{ $brand }}" data-vehicle="{{ $vehicleOf($brand, $carBrands, $motoBrands) }}"
+                                        @selected($currentBrand === $brand)>{{ $brand }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <label class="block">
                             <span class="mb-2 block text-xs font-bold text-muted">مدل</span>
-                            <select name="model" required class="field">
+                            <select name="model" required class="field" data-vehicle-select>
                                 <option value="">انتخاب کن</option>
                                 @foreach (array_unique(array_merge($models, $currentModel ? [$currentModel] : [])) as $model)
-                                    <option value="{{ $model }}" @selected($currentModel === $model)>{{ $model }}</option>
+                                    <option value="{{ $model }}" data-vehicle="{{ $vehicleOf($model, $carModels, $motoModels) }}"
+                                        @selected($currentModel === $model)>{{ $model }}</option>
                                 @endforeach
                             </select>
                         </label>
@@ -97,18 +126,23 @@
                                 value="{{ old('mileage', $post->mileage ?? '') }}" placeholder="مثلاً ۱۸۰۰۰" class="input">
                         </label>
                         <label class="block">
-                            <span class="mb-2 block text-xs font-bold text-muted">نوع بدنه</span>
-                            <select name="body" class="field">
+                            <span class="mb-2 block text-xs font-bold text-muted" data-vehicle-text data-text-car="نوع بدنه"
+                                data-text-moto="سبک موتور">نوع بدنه</span>
+                            <select name="body" class="field" data-vehicle-select>
+                                <option value="">انتخاب کن</option>
                                 @foreach ($bodies as $body)
-                                    <option value="{{ $body }}" @selected($currentBody === $body)>{{ $body }}</option>
+                                    <option value="{{ $body }}" data-vehicle="{{ $vehicleOf($body, $carBodies, $motoBodies) }}"
+                                        @selected($currentBody === $body)>{{ $body }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <label class="block">
-                            <span class="mb-2 block text-xs font-bold text-muted">سوخت</span>
-                            <select name="fuel" class="field">
+                            <span class="mb-2 block text-xs font-bold text-muted" data-vehicle-text data-text-car="سوخت"
+                                data-text-moto="نوع سوخت">سوخت</span>
+                            <select name="fuel" class="field" data-vehicle-select>
                                 @foreach ($fuels as $fuel)
-                                    <option value="{{ $fuel }}" @selected($currentFuel === $fuel)>{{ $fuel }}</option>
+                                    <option value="{{ $fuel }}" data-vehicle="{{ $vehicleOf($fuel, $fuels, $motoFuels) }}"
+                                        @selected($currentFuel === $fuel)>{{ $fuel }}</option>
                                 @endforeach
                             </select>
                         </label>
@@ -169,15 +203,17 @@
                     <div class="grid gap-5 sm:grid-cols-2">
                         <label class="block sm:col-span-2">
                             <span class="mb-2 block text-xs font-bold text-muted">توضیحات</span>
-                            <textarea name="description" rows="5"
-                                placeholder="وضعیت بدنه، سرویس‌ها، بیمه و هر نکته‌ای که خریدار باید بداند…"
-                                class="input leading-7">{{ old('description', $post->description ?? '') }}</textarea>
+                            <textarea name="description" rows="5" data-vehicle-placeholder
+                                data-placeholder-car="وضعیت بدنه، سرویس‌ها، بیمه و هر نکته‌ای که خریدار باید بداند…"
+                                data-placeholder-moto="وضعیت موتور، سرویس‌ها، مدارک و هر نکته‌ای که خریدار باید بداند…"
+                                placeholder="وضعیت بدنه، سرویس‌ها، بیمه و هر نکته‌ای که خریدار باید بداند…" class="input leading-7">{{ old('description', $post->description ?? '') }}</textarea>
                         </label>
                         <fieldset class="sm:col-span-2">
                             <legend class="mb-2 text-xs font-bold text-muted">امکانات</legend>
                             <div class="flex flex-wrap gap-2">
                                 @foreach ($features as $feature)
-                                    <label><input type="checkbox" name="features[]" value="{{ $feature }}"
+                                    <label data-vehicle-feature="{{ $vehicleOf($feature, $carFeatures, $motoFeatures) }}"><input
+                                            type="checkbox" name="features[]" value="{{ $feature }}"
                                             class="peer sr-only" @checked(in_array($feature, $selectedFeatures, true))><span
                                             class="chip">{{ $feature }}</span></label>
                                 @endforeach
@@ -189,7 +225,7 @@
                 <section data-reveal class="card reveal p-6" style="transition-delay: 240ms">
                     <h2 class="mb-6 flex items-center gap-3 text-lg font-black">
                         <span class="grid h-8 w-8 place-items-center rounded-lg bg-mint-400 text-sm text-navy-900">۴</span>
-                        تصاویر خودرو
+                        تصاویر <span data-vehicle-word>{{ $currentType === 'motorcycle' ? 'موتورسیکلت' : 'خودرو' }}</span>
                     </h2>
 
                     @if ($editing && $post->images->isNotEmpty())
@@ -240,7 +276,8 @@
                 </section>
 
                 <div class="flex flex-wrap justify-end gap-3">
-                    <a href="{{ route('dashboard.cars') }}" class="btn btn-ghost">انصراف</a>
+                    <a href="{{ route('dashboard.cars', ['type' => $currentType === 'motorcycle' ? 'motorcycle' : 'car']) }}"
+                        class="btn btn-ghost">انصراف</a>
                     <button type="submit" class="btn btn-primary px-8"><svg class="h-4 w-4"
                             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"

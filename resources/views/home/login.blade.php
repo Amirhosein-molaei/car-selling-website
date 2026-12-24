@@ -32,14 +32,18 @@
                 </p>
             </div>
 
-            <div class="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-bl from-navy-900 via-navy-700 to-plum-900 p-10 text-white lg:flex">
+            <div class="auth-panel">
                 <div class="relative">
-                    <h2 class="text-2xl font-black leading-10">به <span class="text-mint-300">ماشین‌بان</span> خوش آمدی</h2>
+                    <p class="text-xs font-bold text-amber-300">ماشین‌بان</p>
+                    <h2 class="mt-2 text-2xl font-black leading-10">به <span class="text-mint-300">ماشین‌بان</span> خوش آمدی</h2>
                     <ul class="mt-6 space-y-3 text-sm text-white/80">
                         <li class="flex items-center gap-2">ورود سریع با کد پیامکی</li>
-                        <li class="flex items-center gap-2">ثبت رایگان آگهی</li>
-                        <li class="flex items-center gap-2">ذخیره خودروهای مورد علاقه</li>
+                        <li class="flex items-center gap-2">ثبت رایگان آگهی خودرو و موتورسیکلت</li>
+                        <li class="flex items-center gap-2">ذخیره وسیله‌های مورد علاقه</li>
                     </ul>
+                </div>
+                <div class="auth-panel__svg">
+                    @include('home.partials.car-icon', ['class' => 'w-full', 'uid' => 'login'])
                 </div>
             </div>
         </div>

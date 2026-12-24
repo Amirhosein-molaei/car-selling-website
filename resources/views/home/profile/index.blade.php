@@ -18,9 +18,13 @@
 
         <div class="min-w-0 space-y-6">
             <div data-reveal
-                class="reveal relative overflow-hidden rounded-2xl bg-gradient-to-bl from-navy-900 via-navy-700 to-plum-900 p-6 text-white sm:p-8">
+                class="reveal relative overflow-hidden rounded-2xl p-6 text-white sm:p-8" style="background: linear-gradient(120deg, #15124a 0%, #4b2bb8 45%, #0d766e 100%);">
                 <div aria-hidden="true"
                     class="absolute -left-10 -top-16 h-48 w-48 animate-float rounded-full bg-mint-400/20 blur-3xl">
+                </div>
+                <div aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 opacity-30"
+                    style="background: url('{{ asset('images/city-lights.svg') }}') center / cover no-repeat;">
                 </div>
                 <p class="relative text-sm text-white/70">خوش آمدی 👋</p>
                 <h1 class="relative mt-2 text-2xl font-black sm:text-3xl">{{ $displayName }}</h1>

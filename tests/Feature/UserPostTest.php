@@ -57,6 +57,33 @@ test('users can create a post with images', function () {
     Storage::disk('public')->assertExists($post->images->first()->address);
 });
 
+test('users can create a motorcycle post and it opens on the motorcycles page', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get('/dashboard/cars/create')
+        ->assertOk()
+        ->assertSee('data-vehicle-form', false)
+        ->assertSee('name="vehicle_type"', false)
+        ->assertSee('data-text-moto="ثبت آگهی موتورسیکلت"', false)
+        ->assertSee('data-vehicle-feature="motorcycle"', false);
+
+    $this->actingAs($user)
+        ->post('/dashboard/cars', postPayload([
+            'vehicle_type' => 'motorcycle',
+            'brand' => 'هوندا',
+            'model' => 'CBR',
+            'body' => 'اسپرت',
+        ]))
+        ->assertRedirect(route('dashboard.cars'));
+
+    $post = Post::where('user_id', $user->id)->first();
+    expect($post)->not->toBeNull();
+    expect($post->vehicle_type)->toBe(Post::TYPE_MOTORCYCLE);
+    expect($post->isMotorcycle())->toBeTrue();
+    expect($post->vehicleLabel())->toBe('موتورسیکلت');
+});
+
 test('post creation validates the required fields', function () {
     $user = User::factory()->create();
 
@@ -65,6 +92,44 @@ test('post creation validates the required fields', function () {
         ->post('/dashboard/cars', [])
         ->assertRedirect('/dashboard/cars/create')
         ->assertSessionHasErrors(['brand', 'model', 'year', 'mileage', 'price', 'city']);
+});
+
+test('the dashboard cars page filters posts by vehicle type', function () {
+    $user = User::factory()->create();
+
+    $car = Post::create([
+        'user_id' => $user->id,
+        'vehicle_type' => Post::TYPE_CAR,
+        'brand' => 'پژو',
+        'model' => '۲۰۶',
+        'color' => 'سفید',
+        'city' => 'تهران',
+        'price' => 500000000,
+        'has_painting' => 0,
+    ]);
+
+    $motorcycle = Post::create([
+        'user_id' => $user->id,
+        'vehicle_type' => Post::TYPE_MOTORCYCLE,
+        'brand' => 'هوندا',
+        'model' => 'CBR',
+        'color' => 'قرمز',
+        'city' => 'تهران',
+        'price' => 300000000,
+        'has_painting' => 0,
+    ]);
+
+    $this->actingAs($user)
+        ->get('/dashboard/cars')
+        ->assertOk()
+        ->assertSee($car->label())
+        ->assertDontSee($motorcycle->label());
+
+    $this->actingAs($user)
+        ->get('/dashboard/cars?type=motorcycle')
+        ->assertOk()
+        ->assertSee($motorcycle->label())
+        ->assertDontSee($car->label());
 });
 
 test('the dashboard cars page lists only the user posts', function () {

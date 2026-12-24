@@ -56,7 +56,7 @@
             </div>
 
             <section data-reveal class="card reveal p-6">
-                <h2 class="mb-6 text-lg font-black">مشخصات خودرو</h2>
+                <h2 class="mb-6 text-lg font-black">مشخصات {{ $post->isMotorcycle() ? 'موتورسیکلت' : 'خودرو' }}</h2>
                 <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     <div class="rounded-xl border border-line bg-bg/50 p-4">
                         <dt class="text-xs font-bold text-muted">برند</dt>

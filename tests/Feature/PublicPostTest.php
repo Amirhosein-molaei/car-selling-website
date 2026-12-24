@@ -89,6 +89,35 @@ test('logged in users can favorite other users posts from the public card', func
     expect($viewer->favorites()->count())->toBe(0);
 });
 
+test('motorcycle posts are listed on the motorcycles page and not on the cars page', function () {
+    $owner = User::factory()->create();
+
+    makePublicPost($owner, ['brand' => 'پژو', 'model' => '۲۰۷', 'vehicle_type' => Post::TYPE_CAR]);
+    $moto = makePublicPost($owner, [
+        'brand' => 'هوندا',
+        'model' => 'CBR',
+        'vehicle_type' => Post::TYPE_MOTORCYCLE,
+        'body' => 'اسپرت',
+        'price' => 400000000,
+    ]);
+
+    $this->get('/motorcycles')
+        ->assertOk()
+        ->assertSee('هوندا CBR')
+        ->assertSee('موتورسیکلت')
+        ->assertDontSee('پژو ۲۰۷');
+
+    $this->get('/cars')
+        ->assertOk()
+        ->assertSee('پژو ۲۰۷')
+        ->assertDontSee('هوندا CBR');
+
+    $this->get("/motorcycles/{$moto->id}")
+        ->assertOk()
+        ->assertSee('هوندا CBR')
+        ->assertSee('آگهی موتورسیکلت');
+});
+
 test('public car list filters by brand and max price', function () {
     $owner = User::factory()->create();
 

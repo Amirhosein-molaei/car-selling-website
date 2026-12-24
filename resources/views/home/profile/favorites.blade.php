@@ -44,22 +44,9 @@
                                     <img src="{{ Storage::disk('public')->url($post->images->first()->address) }}"
                                         alt="{{ $post->label() }}" class="h-full w-full object-cover">
                                 @else
-                                    <svg class="absolute inset-x-8 bottom-3 transition-transform duration-500 ease-out group-hover:-translate-x-3 group-hover:scale-105"
-                                        viewBox="0 0 244 92" fill="none" aria-hidden="true">
-                                        <ellipse cx="122" cy="86" rx="104" ry="5" fill="black" opacity="0.25" />
-                                        <path fill="currentColor"
-                                            d="M10 62c0-12 8-16 24-19l28-5c12-14 30-22 56-22h32c20 0 34 8 48 22l22 5c10 2 14 9 14 19v4c0 3-2 4-5 4h-23a20 20 0 0 0-40 0H84a20 20 0 0 0-40 0H15c-3 0-5-1-5-4Z" />
-                                        <path fill="black" opacity="0.35"
-                                            d="M72 38c10-10 24-16 44-16h8v16Zm58-16h20c14 0 26 6 36 16h-56Z" />
-                                        <g fill="#0b1437">
-                                            <circle cx="64" cy="70" r="15" />
-                                            <circle cx="186" cy="70" r="15" />
-                                        </g>
-                                        <g fill="white" opacity="0.85">
-                                            <circle cx="64" cy="70" r="6" />
-                                            <circle cx="186" cy="70" r="6" />
-                                        </g>
-                                    </svg>
+                                    @include($post->isMotorcycle() ? 'home.partials.motorcycle-icon' : 'home.partials.car-icon', [
+                                        'class' => 'absolute inset-x-8 bottom-3 w-[calc(100%-4rem)] transition-transform duration-500 ease-out group-hover:-translate-x-3 group-hover:scale-105',
+                                    ])
                                 @endif
                                 <form method="POST" action="{{ route('dashboard.favorite.toggle', $post) }}"
                                     class="absolute left-3 top-3 z-10">
